@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1220">
+<title>IT Libre by Gelira</title>
+
+<style>
+:root {
+  --bg: #ffffff;
+  --sidebar: #f5f5f5;
+  --card: #ffffff;
+  --border: #dddddd;
+  --text: #111111;
+  --muted: #666666;
+  --green: #111111;
+  --blue: #444444;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 100vh;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.logo span {
+  color: var(--green);
+}
+
+.brand-subtitle {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 45px;
+}
+
+.nav-label {
+  color: #64748b;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sidebar nav a {
+  color: var(--muted);
+  padding: 12px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background: #e5e5e5;
+  color: #111111;
+}
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* MAIN CONTENT */
+
+.main {
+  margin-left: 250px;
+  padding: 45px;
+  max-width: 1600px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 45px;
+}
+
+.topbar-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status {
+  background: #eeeeee;
+  color: #111111;
+}
+.hero {
+  margin-bottom: 55px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: var(--green);
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 620px;
+  line-height: 1.8;
+}
+
+.section-header {
+  margin-bottom: 25px;
+}
+
+.section-header h2 {
+  font-size: 24px;
+  margin-bottom: 7px;
+}
+
+.section-header p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* SERVICE CARDS */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.service-card:hover {
+  border-color: #737373;
+}
+
+
+.service-card:hover {
+  border-color: var(--green);
+  transform: translateY(-3px);
+}
+
+.service-icon {
+  font-size: 27px;
+  margin-bottom: 17px;
+}
+
+.service-card h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  min-height: 65px;
+}
+
+.service-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+
+
+.free {
+  color: #ffffff;
+}
+.availability {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* FOOTER */
+
+footer {
+  margin-top: 60px;
+  padding-top: 25px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* MOBILE */
+
+.mobile-header {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .main {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 650px) {
+  .sidebar {
+    display: none;
+  }
+
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    background: var(--sidebar);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mobile-header .logo {
+    margin: 0;
+    font-size: 20px;
+  }
+
+  .mobile-header button {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+
+  .mobile-nav {
+    display: none;
+    background: var(--sidebar);
+    padding: 10px 20px 20px;
+  }
+
+  .mobile-nav.open {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mobile-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .main {
+    margin-left: 0;
+    padding: 28px 20px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    margin-bottom: 40px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- DESKTOP SIDEBAR -->
+<aside class="sidebar">
+  <div class="logo">IT <span>Libre</span></div>
+  <div class="brand-subtitle">by Gelira</div>
+
+  <div class="nav-label">Navigation</div>
+
+  <nav>
+    <a href="#home" class="active">⌂ &nbsp; Overview</a>
+    <a href="#services">⚙ &nbsp; IT Services</a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <strong>IT Libre by Gelira</strong>
+    <p>Free IT assistance for everyone.</p>
+    <p style="margin-top:12px">© 2026 Gelira</p>
+  </div>
+</aside>
+
+<!-- MOBILE NAVIGATION -->
+<div class="mobile-header">
+  <div class="logo">IT <span style="color:var(--green)">Libre</span></div>
+  <button onclick="toggleMenu()">☰ Menu</button>
+</div>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home" onclick="toggleMenu()">Overview</a>
+  <a href="#services" onclick="toggleMenu()">IT Services</a>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+
+  <div class="topbar">
+    <div class="topbar-label">Gelira / IT Libre</div>
+    <div class="status">● Voluntary IT Assistance</div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <h1>
+      IT assistance,<br>
+      <span>walang bayad.</span>
+    </h1>
+
+    <p>
+      Welcome to IT Libre by Gelira. Providing free and voluntary
+      IT assistance to individuals across the Philippines.
+      From Windows installation to PC maintenance and network
+      troubleshooting, technology help should be accessible to everyone.
+    </p>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+
+    <div class="section-header">
+      <h2>Available IT Services</h2>
+      <p>Explore the technical assistance currently offered.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <article class="service-card">
+        <div class="service-icon">💻</div>
+        <h3>Windows Reinstallation</h3>
+        <p>Windows formatting, fresh installation, drivers, updates, and OS troubleshooting.</p>
+        <div class="service-footer"><span class="free">₱0 / FREE</span><span class="availability">Available</span></div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">☁️</div>
+        <h3>Data Backup & Migration</h3>
+        <p>File backup to OneDrive or Google Drive and migration between computers or drives.</p>
+        <div class="service-footer"><span class="free">₱0 / FREE</span><span class="availability">Available</span></div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">🧹</div>
+        <h3>PC Cleaning & Maintenance</h3>
+        <p>System unit cleaning, dust removal, thermal paste replacement, and GPU maintenance.</p>
+        <div class="service-footer"><span class="free">₱0 / FREE</span><span class="availability">Available</span></div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>Hardware Diagnostics</h3>
+        <p>Basic RAM, SSD, HDD, PSU, and motherboard troubleshooting. No board-level electrical repairs.</p>
+        <div class="service-footer"><span class="free">₱0 / FREE</span><span class="availability">Available</span></div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>Network Troubleshooting</h3>
+        <p>Router configuration, Wi-Fi optimization, LAN setup, and internet connectivity troubleshooting.</p>
+        <div class="service-footer"><span class="free">₱0 / FREE</span><span class="availability">Available</span></div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">📦</div>
+        <h3>Software Installation</h3>
+        <p>Installation and configuration of productivity applications, browsers, and development tools.</p>
+        <div class="service-footer"><span class="free">₱0 / FREE</span><span class="availability">Available</span></div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>PC Optimization</h3>
+        <p>Startup management, disk cleanup, unnecessary application removal, and Windows tuning.</p>
+        <div class="service-footer"><span class="free">₱0 / FREE</span><span class="availability">Available</span></div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">🖥️</div>
+        <h3>PC Assembly & Upgrades</h3>
+        <p>PC assembly, disassembly, component replacement, and RAM, SSD, and GPU upgrades.</p>
+        <div class="service-footer"><span class="free">₱0 / FREE</span><span class="availability">Available</span></div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">🛠️</div>
+        <h3>Remote IT Support</h3>
+        <p>Remote troubleshooting using AnyDesk, RustDesk, and Chrome Remote Desktop.</p>
+        <div class="service-footer"><span class="free">₱0 / FREE</span><span class="availability">Available</span></div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">🖨️</div>
+        <h3>Printer Support</h3>
+        <p>Printer installation, configuration, and USB, Wi-Fi, or network troubleshooting.</p>
+        <div class="service-footer"><span class="free">₱0 / FREE</span><span class="availability">Available</span></div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">📹</div>
+        <h3>CCTV Software Support</h3>
+        <p>CCTV viewing applications, software configuration, and remote viewing setup.</p>
+        <div class="service-footer"><span class="free">₱0 / FREE</span><span class="availability">Available</span></div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Basic Android Support</h3>
+        <p>Factory resets and basic device configuration. No account-lock bypassing.</p>
+        <div class="service-footer"><span class="free">₱0 / FREE</span><span class="availability">Available</span></div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">🔩</div>
+        <h3>Laptop Maintenance</h3>
+        <p>Fan cleaning and thermal paste replacement, subject to your prior consent and availability.</p>
+        <div class="service-footer"><span class="free">₱0 / FREE</span><span class="availability">By Request</span></div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">💡</div>
+        <h3>Basic IT Consultation</h3>
+        <p>PC component recommendations, upgrade advice, and basic troubleshooting guidance.</p>
+        <div class="service-footer"><span class="free">₱0 / FREE</span><span class="availability">Available</span></div>
+      </article>
+
+    </div>
+  </section>
+
+<footer>
+  <p>IT Libre by Gelira · Libreng Serbisyong IT Para sa Lahat.</p>
+  <p style="margin-top:6px">All IT services are provided free of charge.</p>
+</footer>
+
+</main>
+
+<script>
+function toggleMenu() {
+  document.getElementById("mobileNav").classList.toggle("open");
+}
+</script>
+
+</body>
+</html>
